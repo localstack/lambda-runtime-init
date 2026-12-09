@@ -15,6 +15,7 @@
       "matchDepTypes": ["golang"],
       "rangeStrategy": "bump",
       "groupName": "Go toolchain",
+      "minimumReleaseAge": "0 days",
       "automerge": true
     },
     {
@@ -36,6 +37,12 @@
       "matchUpdateTypes": ["major"],
       "enabled": false,
       "automerge": false
+    },
+    {
+      "description": "Go releases and golang.org/x modules come from the Go team and carry most of the CVE fixes for the binaries, so they skip the 3-day wait.",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["golang.org/x/**"],
+      "minimumReleaseAge": "0 days"
     },
     {
       "matchManagers": ["github-actions"],
